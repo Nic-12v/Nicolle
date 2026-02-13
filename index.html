@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Para Ariana 💖</title>
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    text-align:center;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ffe6f0, #ffcce6);
+    overflow:hidden;
+}
+
+.container{
+    margin-top:60px;
+}
+
+/* Snoopy flotando */
+.snoopy{
+    width:200px;
+    animation: flotar 2s infinite ease-in-out;
+}
+
+/* Animación flotar */
+@keyframes flotar{
+    0%{ transform: translateY(0px); }
+    50%{ transform: translateY(-20px); }
+    100%{ transform: translateY(0px); }
+}
+
+/* Botones */
+button{
+    padding:12px 25px;
+    font-size:18px;
+    margin:10px;
+    cursor:pointer;
+    border:none;
+    border-radius:10px;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.1);
+}
+
+/* Pantalla final */
+#pantallaSi{
+    display:none;
+    margin-top:50px;
+    animation: aparecer 1s ease forwards;
+}
+
+/* Gatito */
+#pantallaSi img{
+    width:250px;
+    border-radius:15px;
+    margin-bottom:20px;
+}
+
+/* Animación aparecer */
+@keyframes aparecer{
+    from{opacity:0; transform:scale(0.8);}
+    to{opacity:1; transform:scale(1);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="contenido">
+
+    <img src="snoopy.png" class="snoopy">
+
+    <h1>Para Ariana 💖</h1>
+    <h2>¿Quieres ser mi San Valentín? 💘</h2>
+
+    <button onclick="mostrarSi()">Sí 🥺</button>
+    <button onmouseover="moverNo()" id="noBtn">No 😞</button>
+
+</div>
+
+<div id="pantallaSi">
+
+    <img src="gatito.png">
+
+    <h1 style="color:black; font-size:45px;">
+        Shii JAJSJASJ 🥺‼️
+    </h1>
+
+</div>
+
+<script>
+function mostrarSi(){
+    document.getElementById("contenido").style.display="none";
+    document.getElementById("pantallaSi").style.display="block";
+    document.body.style.background="linear-gradient(135deg, #ffb3d9, #ff66b2)";
+}
+
+function moverNo(){
+    const btn = document.getElementById("noBtn");
+    const x = Math.random()*(window.innerWidth-100);
+    const y = Math.random()*(window.innerHeight-50);
+    btn.style.position="absolute";
+    btn.style.left = x+"px";
+    btn.style.top = y+"px";
+}
+</script>
+
+</body>
+</html>
